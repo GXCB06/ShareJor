@@ -1,173 +1,219 @@
-# ShareJor - Share Your Screen in 3 Clicks
+# ShareJor 🚀
 
-Universal, browser-based screen sharing platform. No installations, no cables, no boundaries.
+**Share Your Screen in 3 Clicks** | Created by **Garfield Bouraphan**
 
-## 🚀 Quick Start
+[![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/template/deploy?template=https://github.com/GXCB06/ShareJor)
+[![Deploy on Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/GXCB06/ShareJor)
 
-### Prerequisites
-- Node.js 18+ 
-- Docker & Docker Compose (recommended)
-- Modern browser with WebRTC support
+A revolutionary browser-first, zero-accessory screen-sharing platform that enables instant screen sharing through links, short codes, or QR codes. **No installations, no cables, no boundaries.**
 
-### Option 1: Docker Compose (Recommended)
+## ✨ **What Makes ShareJor Special?**
 
-1. **Clone and start services:**
-   ```bash
-   git clone <repository-url>
-   cd ShareJor
-   docker-compose up --build
-   ```
+🎯 **3-Click Setup** - Start sharing in literally 3 clicks  
+🌐 **Universal Access** - Works on any device, any browser  
+⚡ **Instant Connection** - WebRTC-powered real-time streaming  
+📱 **QR Code Support** - Scan and join from mobile devices  
+🔗 **Multiple Access Methods** - Link, 6-character code, or QR  
+🚫 **Zero Downloads** - Pure browser-based solution  
 
-2. **Access the application:**
-   - Frontend: http://localhost:3000
-   - Backend API: http://localhost:3001
-   - Database: PostgreSQL on port 5432
-   - Cache: Redis on port 6379
+## 🚀 **Live Demo & Quick Start**
 
-### Option 2: Local Development
-
-1. **Install dependencies:**
-   ```bash
-   npm run install-all
-   ```
-
-2. **Start development servers:**
-   ```bash
-   npm run dev
-   ```
-
-3. **Access the application:**
-   - Frontend: http://localhost:3000
-   - Backend: http://localhost:3001
-
-## 🎯 Features (MVP)
-
-- ✅ **3-Click Screen Sharing**: Select → Confirm → Share
-- ✅ **Multiple Access Methods**: Share link, join code, QR code
-- ✅ **Browser-Based**: No installations required
-- ✅ **Real-time Streaming**: WebRTC P2P connection
-- ✅ **Cross-Platform**: Works on any device with a browser
-- ✅ **Session Management**: Stop, revoke, viewer controls
-
-## 🏗️ Architecture
-
+### **Try ShareJor Now:**
+1. **Deploy instantly:** Click the Railway/Render buttons above
+2. **Or run locally:**
+```bash
+git clone https://github.com/GXCB06/ShareJor.git
+cd ShareJor
+npm run install-all && npm run dev
 ```
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   React SPA     │    │   Node.js API   │    │   PostgreSQL    │
-│   (Frontend)    │◄──►│   (Backend)     │◄──►│   (Database)    │
-│   Port 3000     │    │   Port 3001     │    │   Port 5432     │
-└─────────────────┘    └─────────────────┘    └─────────────────┘
-         │                       │                       │
-         │                       │                       │
-         ▼                       ▼                       ▼
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   WebRTC P2P    │    │   Socket.IO     │    │     Redis       │
-│   (Screen Share)│    │   (Signaling)   │    │   (Cache)       │
-└─────────────────┘    └─────────────────┘    └─────────────────┘
+3. **Access:** http://localhost:3000
+
+## 📱 **How It Works**
+
+### **For Hosts (Screen Sharers):**
+1. **Click** "Start Sharing Now"
+2. **Select** your screen/window/tab
+3. **Share** the generated link, code, or QR code
+
+### **For Viewers:**
+1. **Enter** the 6-character code, OR
+2. **Click** the share link, OR  
+3. **Scan** the QR code
+4. **View** the shared screen instantly
+
+## 🏗️ **Advanced Architecture**
+
+### **Hybrid P2P/SFU System**
+- **P2P Mode:** Direct peer-to-peer for 1-2 viewers (cost-effective)
+- **SFU Mode:** Selective Forwarding Unit for multiple viewers (scalable)
+- **Smart Switching:** Automatically optimizes based on viewer count
+
+### **Technology Stack**
+```
+Frontend:  React + Vite + Tailwind CSS
+Backend:   Node.js + Express + Socket.IO  
+Real-Time: WebRTC (P2P) + MediaSoup (SFU)
+Database:  PostgreSQL + Redis
+Deploy:    Railway/Render/Docker
 ```
 
-## 🔧 Tech Stack
+## 🛠️ **Development Setup**
 
-### Frontend
-- **React 18** - UI framework
-- **Vite** - Build tool
-- **Tailwind CSS** - Styling
-- **Socket.IO Client** - Real-time communication
-- **Lucide React** - Icons
+### **Prerequisites**
+- Node.js 18+
+- npm or yarn
+- Git
 
-### Backend
-- **Node.js** - Runtime
-- **Express** - Web framework
-- **Socket.IO** - WebSocket server
-- **PostgreSQL** - Primary database
-- **Redis** - Caching and sessions
+### **Installation**
+```bash
+# Clone the repository
+git clone https://github.com/GXCB06/ShareJor.git
+cd ShareJor
 
-### Infrastructure
-- **Docker** - Containerization
-- **WebRTC** - Peer-to-peer communication
-- **STUN/TURN** - NAT traversal
+# Install all dependencies
+npm run install-all
 
-## 📱 Usage
+# Start development servers
+npm run dev
+```
 
-### Host (Screen Sharer)
-1. Go to http://localhost:3000
-2. Click "Start Sharing Now"
-3. Select screen/window to share
-4. Confirm selection
-5. Share the generated link, code, or QR
+### **Available Scripts**
+```bash
+npm run dev              # Start both client and server
+npm run client           # Frontend only (http://localhost:3000)
+npm run server           # Backend only (http://localhost:3001)
+npm run build            # Build for production
+npm start               # Start production server
+```
 
-### Viewer
-1. Open shared link OR
-2. Go to join page and enter 6-character code OR
-3. Scan QR code
-4. View screen in browser
+## 🚀 **Production Deployment**
 
-## 🚧 Development Roadmap
+### **Option 1: Railway (Recommended)**
+1. Click the Railway deploy button above
+2. Connect your GitHub account
+3. Select the ShareJor repository
+4. Deploy automatically!
 
-### Phase 1: MVP (Current)
-- [x] Basic P2P WebRTC screen sharing
-- [x] 3-click UI flow
-- [x] Link/code/QR generation
-- [x] Session management
+### **Option 2: Render**
+1. Click the Render deploy button above
+2. Connect GitHub repository
+3. Set build command: `npm run build`
+4. Set start command: `npm start`
 
-### Phase 2: Scaling
-- [ ] Mediasoup SFU integration for multi-viewer
-- [ ] TURN server setup
-- [ ] Performance optimization
-- [ ] Error handling improvements
+### **Option 3: Docker**
+```bash
+docker-compose up --build
+```
 
-### Phase 3: Features
-- [ ] Recording functionality
-- [ ] User accounts
-- [ ] Session history
-- [ ] Mobile app
+## 🔧 **Configuration**
 
-## 🔒 Security
+### **Environment Variables**
+```env
+# Server Configuration
+PORT=3001
+NODE_ENV=production
+CLIENT_URL=https://your-domain.com
 
-- Ephemeral session tokens (24h expiry)
-- HTTPS/WSS encryption
-- Rate limiting on API endpoints
-- Input validation and sanitization
-- CORS protection
+# Database (Optional - uses in-memory for demo)
+DATABASE_URL=postgresql://user:pass@host:port/db
+REDIS_URL=redis://host:port
 
-## 🐛 Troubleshooting
+# WebRTC Configuration
+ANNOUNCED_IP=your-public-ip
+```
 
-### Common Issues
+## 📊 **API Documentation**
 
-**Screen sharing not working:**
-- Ensure browser permissions are granted
-- Check if HTTPS is required (some browsers)
-- Verify WebRTC support
+### **REST Endpoints**
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/health` | GET | Server health check |
+| `/api/session/:id` | GET | Get session information |
+| `/api/qr/:sessionId` | GET | Generate QR code |
 
-**Connection failures:**
-- Check firewall settings
-- Ensure ports 3000, 3001 are open
-- Verify STUN/TURN server availability
+### **WebSocket Events**
+| Event | Direction | Description |
+|-------|-----------|-------------|
+| `create-session` | Client → Server | Create new sharing session |
+| `join-session` | Client → Server | Join existing session |
+| `offer/answer` | Bidirectional | WebRTC signaling |
+| `ice-candidate` | Bidirectional | ICE candidate exchange |
 
-**Database connection errors:**
-- Ensure PostgreSQL is running
-- Check connection string in environment variables
-- Verify database credentials
+## 🧪 **Testing ShareJor**
 
-## 📄 License
+### **Manual Testing Guide**
+1. **Start the app:** `npm run dev`
+2. **Open:** http://localhost:3000
+3. **Create session:** Click "Start Sharing Now"
+4. **Share:** Copy link/code and open in another browser
+5. **Test:** Verify screen sharing works
 
-MIT License - see LICENSE file for details.
+### **Multi-Device Testing**
+- **Desktop → Mobile:** Share QR code, scan with phone
+- **Cross-Browser:** Test Chrome, Firefox, Safari, Edge
+- **Network Testing:** Test on different WiFi networks
 
-## 🤝 Contributing
+## 🎯 **Use Cases**
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
+### **Perfect For:**
+- **Remote Work** - Share screens in meetings
+- **Education** - Teachers sharing with students  
+- **Presentations** - Quick screen sharing without setup
+- **Support** - Help desk screen sharing
+- **Gaming** - Share gameplay with friends
+- **Content Creation** - Stream screen content
 
-## 📞 Support
+## 🤝 **Contributing to ShareJor**
 
-For issues and questions:
-- Create an issue on GitHub
-- Check the troubleshooting section
-- Review browser console for errors
+We welcome contributions! Here's how to get started:
+
+1. **Fork** the repository
+2. **Create** a feature branch: `git checkout -b amazing-feature`
+3. **Commit** your changes: `git commit -m 'Add amazing feature'`
+4. **Push** to the branch: `git push origin amazing-feature`
+5. **Open** a Pull Request
+
+### **Development Guidelines**
+- Follow existing code style
+- Add tests for new features
+- Update documentation
+- Test on multiple browsers
+
+## 📄 **License & Credits**
+
+### **License**
+This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+
+### **Author**
+**Garfield Bouraphan**  
+- 🐙 GitHub: [@GXCB06](https://github.com/GXCB06)
+- 🚀 Project: [ShareJor](https://github.com/GXCB06/ShareJor)
+- 📧 Contact: Available through GitHub
+
+### **Acknowledgments**
+- **WebRTC Community** - For real-time communication protocols
+- **MediaSoup Team** - For SFU implementation
+- **React & Node.js Communities** - For excellent tooling and support
+
+## 🌟 **Star ShareJor**
+
+If you find ShareJor useful, please give it a ⭐ star on GitHub! It helps others discover this project.
+
+## 📞 **Support & Feedback**
+
+- **Issues:** Report bugs or request features via [GitHub Issues](https://github.com/GXCB06/ShareJor/issues)
+- **Discussions:** Join the conversation in [GitHub Discussions](https://github.com/GXCB06/ShareJor/discussions)
+- **Contributions:** Help improve ShareJor by submitting pull requests
 
 ---
 
-**Built with ❤️ for seamless screen sharing**
+<div align="center">
+
+**ShareJor** - Making screen sharing as simple as sharing a link.
+
+*Built with ❤️ by [Garfield Bouraphan](https://github.com/GXCB06)*
+
+[![GitHub stars](https://img.shields.io/github/stars/GXCB06/ShareJor?style=social)](https://github.com/GXCB06/ShareJor)
+[![GitHub forks](https://img.shields.io/github/forks/GXCB06/ShareJor?style=social)](https://github.com/GXCB06/ShareJor)
+
+</div>
