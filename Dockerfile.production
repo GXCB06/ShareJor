@@ -1,5 +1,5 @@
 # Multi-stage build for production
-FROM node:18-alpine AS builder
+FROM node:20-alpine AS builder
 
 # Set working directory
 WORKDIR /app
@@ -16,13 +16,17 @@ COPY client/ ./
 RUN npm run build
 
 # Production stage
-FROM node:18-alpine AS production
+FROM node:20-alpine AS production
 
 # Install dumb-init for proper signal handling
 RUN apk add --no-cache dumb-init
 
 # Create app directory
 WORKDIR /app
+
+# Install build dependencies for mediasoup (python, pip, build tools, headers)
+RUN apk add --no-cache python3 py3-pip make g++ pkgconfig linux-headers && \
+    ln -sf /usr/bin/python3 /usr/bin/python
 
 # Copy server package files
 COPY server/package*.json ./
