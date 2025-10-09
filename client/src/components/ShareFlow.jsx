@@ -18,8 +18,10 @@ const ShareFlow = () => {
   const localVideoRef = useRef(null)
 
   useEffect(() => {
+    const apiBase = import.meta.env.VITE_API_URL || window.location.origin
+    const socketBase = import.meta.env.VITE_SOCKET_URL || window.location.origin
     // Initialize socket connection
-    socketRef.current = io(import.meta.env.VITE_SOCKET_URL || 'http://localhost:3001')
+    socketRef.current = io(socketBase)
     
     socketRef.current.on('session-created', async (data) => {
       setSessionData(data)
@@ -27,7 +29,7 @@ const ShareFlow = () => {
       
       // Generate QR code
       try {
-        const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/api/qr/${data.sessionId}`)
+        const response = await fetch(`${apiBase}/api/qr/${data.sessionId}`)
         if (response.ok) {
           const qrData = await response.json()
           setQrCode(qrData.qrCode)
@@ -39,15 +41,45 @@ const ShareFlow = () => {
 
     socketRef.current.on('viewer-joined', (data) => {
       setViewerCount(data.viewerCount)
+      // If a viewer just joined and we are sharing, ensure P2P offer is created
+      if (isSharing && stream && sessionData && !peerConnectionRef.current) {
+        void startP2PAsHost()
+      }
     })
 
     socketRef.current.on('user-left', (data) => {
       setViewerCount(data.viewerCount)
     })
 
+    // Handle WebRTC answer from viewer
+    socketRef.current.on('answer', async (data) => {
+      try {
+        if (peerConnectionRef.current && data?.answer) {
+          await peerConnectionRef.current.setRemoteDescription(data.answer)
+        }
+      } catch (err) {
+        console.error('Error setting remote description (answer):', err)
+      }
+    })
+
+    // Handle ICE candidates from viewer
+    socketRef.current.on('ice-candidate', async (data) => {
+      try {
+        if (peerConnectionRef.current && data?.candidate) {
+          await peerConnectionRef.current.addIceCandidate(data.candidate)
+        }
+      } catch (err) {
+        console.error('Error adding ICE candidate (host):', err)
+      }
+    })
+
     return () => {
       if (socketRef.current) {
         socketRef.current.disconnect()
+      }
+      if (peerConnectionRef.current) {
+        try { peerConnectionRef.current.close() } catch (_) {}
+        peerConnectionRef.current = null
       }
     }
   }, [])
@@ -87,6 +119,7 @@ const ShareFlow = () => {
         timestamp: Date.now()
       })
       setIsSharing(true)
+      // If viewers join immediately, be ready to start P2P
     }
   }
 
@@ -103,6 +136,57 @@ const ShareFlow = () => {
       if (socketRef.current && sessionData) {
         socketRef.current.emit('stop-session', { sessionId: sessionData.sessionId })
       }
+      // Cleanup peer connection
+      if (peerConnectionRef.current) {
+        try { peerConnectionRef.current.close() } catch (_) {}
+        peerConnectionRef.current = null
+      }
+    }
+  }
+
+  // Create and send P2P offer from host to viewers
+  const startP2PAsHost = async () => {
+    try {
+      if (!stream || !socketRef.current || !sessionData) return
+
+      // Create peer connection if not present
+      if (!peerConnectionRef.current) {
+        peerConnectionRef.current = new RTCPeerConnection({
+          iceServers: [
+            { urls: 'stun:stun.l.google.com:19302' },
+            { urls: 'stun:stun1.l.google.com:19302' }
+          ]
+        })
+
+        // Send local ICE candidates to viewer(s)
+        peerConnectionRef.current.onicecandidate = (event) => {
+          if (event.candidate && socketRef.current) {
+            socketRef.current.emit('ice-candidate', {
+              candidate: event.candidate,
+              sessionId: sessionData.sessionId
+            })
+          }
+        }
+
+        // Optional: if host expects any remote tracks back (usually not for screen share), handle here
+        peerConnectionRef.current.ontrack = () => {}
+
+        // Add local tracks
+        stream.getTracks().forEach(track => {
+          peerConnectionRef.current.addTrack(track, stream)
+        })
+      }
+
+      // Create and send SDP offer
+      const offer = await peerConnectionRef.current.createOffer()
+      await peerConnectionRef.current.setLocalDescription(offer)
+
+      socketRef.current.emit('offer', {
+        offer,
+        sessionId: sessionData.sessionId
+      })
+    } catch (err) {
+      console.error('Failed to start P2P as host:', err)
     }
   }
 

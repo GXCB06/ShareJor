@@ -23,8 +23,9 @@ const JoinPage = () => {
     setError(null)
 
     try {
+      const apiBase = import.meta.env.VITE_API_URL || window.location.origin
       // First, try to resolve the identifier (could be sessionId or shareCode)
-      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/api/session/${identifier}`)
+      const response = await fetch(`${apiBase}/api/session/${identifier}`)
       
       if (!response.ok) {
         const errorData = await response.json()
@@ -36,7 +37,8 @@ const JoinPage = () => {
       const sessionInfo = await response.json()
       
       // Initialize socket connection
-      socketRef.current = io(import.meta.env.VITE_SOCKET_URL || 'http://localhost:3001')
+      const socketBase = import.meta.env.VITE_SOCKET_URL || window.location.origin
+      socketRef.current = io(socketBase)
       
       socketRef.current.on('session-joined', (data) => {
         // Redirect to viewer page

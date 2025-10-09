@@ -26,7 +26,8 @@ const ViewerPage = () => {
   const initializeWebRTC = async () => {
     try {
       // Initialize socket connection
-      socketRef.current = io(import.meta.env.VITE_SOCKET_URL || 'http://localhost:3001')
+      const socketBase = import.meta.env.VITE_SOCKET_URL || window.location.origin
+      socketRef.current = io(socketBase)
       
       // Set up WebRTC peer connection
       peerConnectionRef.current = new RTCPeerConnection({
